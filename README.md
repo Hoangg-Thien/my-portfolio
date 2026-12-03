@@ -1,44 +1,54 @@
-# my-portfolio
+# Personal Portfolio Website
 
-Personal portfolio site for Le Viet Hoang Thien: React + Vite + TypeScript + Tailwind CSS, static, no backend.
+A modern, responsive personal portfolio built to showcase my backend development skills, projects, and research experience. Designed with a clean dark, developer-focused look and subtle animations.
 
-- **All content lives in [src/data/portfolio.ts](src/data/portfolio.ts).** Values set to `null` (links, dates, LinkedIn) are hidden until filled in. Search for `TODO`.
+## Features
 
-## Structure
+- **Modern UI/UX:** Clean dark theme with a terminal-style hero section.
+- **Bilingual:** Switch between English and Vietnamese from the header.
+- **Responsive Layout:** Optimized for mobile, tablet, and desktop.
+- **Project Showcase:** Filterable project cards with source code and live demo links.
+- **Smooth Navigation:** Scroll progress bar and active section highlight in the header.
+- **Subtle Animations:** Content fades in on scroll and respects reduced-motion settings.
+- **Fast Performance:** Static site built with Vite and deployed on Vercel.
 
+## Tech Stack
+
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS
+- **Icons:** Material Symbols, Simple Icons
+- **Deployment:** Vercel
+
+## Project Structure
+
+```text
+├── public/
+│   └── LeVietHoangThien_CV.pdf   # Resume opened by the "Resume" button
+├── src/
+│   ├── components/
+│   │   ├── ui/                   # Reusable pieces (Button, Chip, Icon, Section, ...)
+│   │   └── layout/               # Header, Footer, LanguageToggle
+│   ├── sections/                 # Page sections (hero, projects, skills, about, experience, contact)
+│   ├── data/                     # All site content (portfolio.ts = EN, portfolio.vi.ts = VI)
+│   ├── i18n/                     # Language switching
+│   ├── hooks/                    # Scroll progress and active section
+│   ├── styles/index.css          # Tailwind directives and animations
+│   ├── App.tsx                   # Main application root
+│   └── main.tsx                  # Application entry point
+├── tailwind.config.js
+└── package.json
 ```
-src/
-├── App.tsx                 # page layout: Header → sections → Footer
-├── main.tsx
-├── data/portfolio.ts       # ALL text (English), links and data (edit this, not the components)
-├── data/portfolio.vi.ts    # Vietnamese text; links/logos are reused from portfolio.ts
-├── i18n/                   # EN/VI switch: LanguageProvider, useContent()
-├── hooks/useScrollSpy.ts   # scroll progress bar + active nav item
-├── styles/index.css        # Tailwind + motion styles
-├── components/
-│   ├── ui/                 # small reusable pieces: Button, Chip, Icon, BrandIcon, Avatar,
-│   │                       #   SocialLinks, Reveal (scroll-in effect), SectionHeading
-│   └── layout/             # Header, Footer
-└── sections/               # one folder per page section
-    ├── hero/  projects/  skills/  about/  experience/  contact/
-```
 
-Imports use the `@/` alias for `src/` (e.g. `import { Button } from '@/components/ui'`).
-
-## Develop
+## Run Locally
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-check + production build into dist/
-npm run preview   # serve dist/
+npm run dev
 ```
 
-## Files to add
+## Contact & Connect
 
-- `public/cv.pdf` (required: the "Download CV" button links to it)
-
-## Deploy
-
-- **Vercel:** import the repo; it detects Vite automatically (build `npm run build`, output `dist`).
-- **GitHub Pages** (served at `/my-portfolio/`): build with `VITE_BASE=/my-portfolio/ npm run build` and publish `dist/`.
+- **GitHub:** [@Hoangg-Thien](https://github.com/Hoangg-Thien)
+- **Email:** [leviethoangthien2005@gmail.com](mailto:leviethoangthien2005@gmail.com)
+- **LinkedIn:** [Le Viet Hoang Thien](https://www.linkedin.com/in/hoagthien23)

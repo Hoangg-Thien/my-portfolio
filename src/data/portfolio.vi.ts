@@ -90,7 +90,7 @@ export const vi: Content = {
     greeting: 'Xin chào, mình là',
     subtitle:
       'Sinh viên CNTT Trường Đại học Sài Gòn, xây dựng hệ thống backend với Java và Spring Boot — tập trung vào tính nhất quán dữ liệu, xử lý đồng thời và kiểm thử tự động.',
-    cvLabel: 'Tải CV (PDF)',
+    cvLabel: 'Xem CV',
     emailLabel: 'Gửi email',
     projectsLabel: 'Xem dự án',
   },

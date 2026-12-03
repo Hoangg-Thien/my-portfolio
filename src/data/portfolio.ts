@@ -58,7 +58,7 @@ export const hero = {
   name: 'Lê Viết Hoàng Thiên',
   subtitle:
     'IT student at Sai Gon University building backend systems with Java and Spring Boot — with a focus on data consistency, concurrency, and automated testing.',
-  cvLabel: 'Download CV (PDF)',
+  cvLabel: 'Resume',
   emailLabel: 'Email me',
   projectsLabel: 'View projects',
 }

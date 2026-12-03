@@ -35,7 +35,7 @@ export default function Hero() {
 
           <Reveal delay={200} className="flex flex-col sm:flex-row items-center gap-5">
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button variant="primary" icon="download" href={`${import.meta.env.BASE_URL}${profile.cv}`} download>
+              <Button variant="primary" icon="description" href={`${import.meta.env.BASE_URL}${profile.cv}`} external>
                 {hero.cvLabel}
               </Button>
               <Button variant="secondary" icon="arrow_downward" href="#projects">
