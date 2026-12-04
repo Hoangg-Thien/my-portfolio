@@ -323,7 +323,7 @@ export const ui = {
 }
 
 export const meta = {
-  title: 'Le Viet Hoang Thien — Software Engineer Intern (Backend)',
+  title: 'Le Viet Hoang Thien',
   description: 'Backend-focused software engineering student — Java, Spring Boot, PostgreSQL.',
 }
 

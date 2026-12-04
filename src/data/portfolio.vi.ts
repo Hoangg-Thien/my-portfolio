@@ -216,7 +216,7 @@ export const vi: Content = {
   },
 
   meta: {
-    title: 'Lê Viết Hoàng Thiên — Thực tập sinh Software Engineer (Backend)',
+    title: 'Lê Viết Hoàng Thiên',
     description: 'Sinh viên kỹ thuật phần mềm định hướng backend — Java, Spring Boot, PostgreSQL.',
   },
 }
