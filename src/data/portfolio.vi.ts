@@ -84,8 +84,16 @@ export const vi: Content = {
     { label: 'Liên hệ', href: '#contact' },
   ],
 
+  // Name with Vietnamese diacritics (the English version uses "Le Viet Hoang Thien")
+  profile: {
+    ...en.profile,
+    fullName: 'Lê Viết Hoàng Thiên',
+    shortName: 'Hoàng Thiên',
+  },
+
   hero: {
     ...en.hero,
+    name: 'Lê Viết Hoàng Thiên',
     chip: 'Thực tập sinh Software Engineer · Backend',
     greeting: 'Xin chào, mình là',
     subtitle:
@@ -96,7 +104,12 @@ export const vi: Content = {
   },
 
   // The terminal stays in English on purpose (it reads like real commands).
-  heroTerminal: en.heroTerminal,
+  heroTerminal: {
+    ...en.heroTerminal,
+    lines: en.heroTerminal.lines.map((l) =>
+      l.cmd === 'whoami' ? { ...l, out: ['Lê Viết Hoàng Thiên', ...l.out.slice(1)] } : l,
+    ),
+  },
 
   projectsSection: {
     ...en.projectsSection,

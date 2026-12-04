@@ -55,7 +55,7 @@ export const hero = {
   chipIcon: 'terminal',
   chip: 'Software Engineer Intern · Backend',
   greeting: "Hi, I'm",
-  name: 'Lê Viết Hoàng Thiên',
+  name: 'Le Viet Hoang Thien',
   subtitle:
     'IT student at Sai Gon University building backend systems with Java and Spring Boot — with a focus on data consistency, concurrency, and automated testing.',
   cvLabel: 'Resume',

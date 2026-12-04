@@ -1,7 +1,8 @@
-import { profile } from '@/data/portfolio'
+import { useContent } from '@/i18n'
 
 /** Small initials badge used as the logo in the header. */
 export default function Avatar() {
+  const { profile } = useContent()
   return (
     <div
       role="img"
