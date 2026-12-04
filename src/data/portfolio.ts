@@ -275,16 +275,16 @@ export const experience = {
       ],
     },
     {
-      // Fallback wording until the supervising lecturer approves showing the title, journal and authors.
-      // TODO: once approved, set title to the paper title, org to 'Co-author · Submitted to <Journal>',
-      // and add a bullet with the author list (wrap your name in ** ** to bold it).
       // Never write "Q1" or imply acceptance. Later: 'Accepted'/'Published' + DOI link.
       tab: 'Research Paper',
       dates: 'Under review (2026)',
-      title: 'Research paper (under review)',
-      org: 'Co-author · Sai Gon University research group',
+      title:
+        'What a Family-Disjoint Ransomware Benchmark Measures: Collection Shift, Validation Gaps and the Published Detector',
+      org: 'Co-authored research paper · ICIP Lab, Saigon University',
       bullets: [
-        'Co-authored a paper with the university research group; currently under review.',
+        '**Status:** Submitted to Journal of Information Security and Applications (Elsevier), under review.',
+        "An audit of a public ransomware benchmark split by malware family, examining what its scores actually measure and reproducing the benchmark authors' own detector.",
+        '**My role:** data analysis, survey of related work, research experiments, and writing the initial draft.',
       ],
     },
   ],
