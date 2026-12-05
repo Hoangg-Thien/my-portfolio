@@ -28,9 +28,10 @@ const projectText: Record<string, Pick<Project, 'label' | 'description' | 'bulle
     label: 'Dự án cá nhân · Backend Developer',
     description: 'Backend flash sale để so sánh các chiến lược trừ tồn kho khi có nhiều request đồng thời.',
     bullets: [
-      'Cài đặt 5 chiến lược (no-lock, optimistic, pessimistic, Redis lock, atomic UPDATE) và kiểm chứng tồn kho luôn khớp qua 72 lượt chạy k6.',
+      'Cài đặt 5 chiến lược trừ tồn kho (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE) và kiểm chứng không bán vượt tồn kho qua 72 lượt chạy k6.',
       'Sửa lỗi Redis lock bị giải phóng trước khi transaction commit.',
-      'Tách monolith thành hai service Order và Inventory với database riêng, mua hàng idempotent và bộ reconciler; khôi phục đủ 96 đơn đang chờ trong một buổi diễn tập sự cố Docker có kiểm soát.',
+      'Tách monolith thành hai service Order và Inventory, sau đó profile và loại bỏ các truy vấn database dư thừa, tăng throughput gần gấp đôi (587 → 1.108 đơn/giây).',
+      'Diễn tập sự cố Docker: bộ reconciler khôi phục đủ 96 đơn đang chờ và giữ hai database nhất quán.',
     ],
   },
   'Furniture MRP System': {

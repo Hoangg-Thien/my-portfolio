@@ -112,9 +112,10 @@ export const projects: Project[] = [
     dates: null, // TODO
     description: 'A flash-sale backend for comparing stock-deduction strategies under heavy concurrent load.',
     bullets: [
-      'Implemented 5 strategies (no-lock, optimistic, pessimistic, Redis lock, atomic UPDATE) and verified stock conservation across 72 k6 trials.',
+      'Implemented 5 stock-deduction strategies (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE) and verified zero overselling across 72 k6 trials.',
       'Fixed a bug where the Redis lock was released before the transaction committed.',
-      'Split the monolith into Order and Inventory services with separate databases, idempotent purchases, and a reconciler; recovered all 96 pending orders in a controlled Docker outage drill.',
+      'Split the monolith into Order and Inventory services, then profiled and removed redundant database reads, nearly doubling throughput (587 → 1,108 orders/s).',
+      'Ran a Docker outage drill: a reconciler recovered all 96 pending orders and kept both databases consistent.',
     ],
     chips: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Redis (Redisson)', 'k6', 'Docker'],
     links: [
