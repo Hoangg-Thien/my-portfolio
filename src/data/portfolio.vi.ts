@@ -30,7 +30,7 @@ const projectText: Record<string, Pick<Project, 'label' | 'description' | 'bulle
     bullets: [
       'Cài đặt 5 chiến lược trừ tồn kho (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE) và kiểm chứng không bán vượt tồn kho qua 72 lượt chạy k6.',
       'Sửa lỗi Redis lock bị giải phóng trước khi transaction commit.',
-      'Tách monolith thành hai service Order và Inventory, sau đó profile và loại bỏ các truy vấn database dư thừa, tăng throughput gần gấp đôi (587 → 1.108 đơn/giây).',
+      'Tách monolith thành hai service Order và Inventory, sau đó profile và loại bỏ các truy vấn database dư thừa, tăng throughput gần gấp đôi (587 → 1.108 đơn/giây) và giảm độ trễ p95 từ 712 xuống 499 ms.',
       'Diễn tập sự cố Docker: bộ reconciler khôi phục đủ 96 đơn đang chờ và giữ hai database nhất quán.',
     ],
   },

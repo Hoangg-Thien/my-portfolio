@@ -114,7 +114,7 @@ export const projects: Project[] = [
     bullets: [
       'Implemented 5 stock-deduction strategies (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE) and verified zero overselling across 72 k6 trials.',
       'Fixed a bug where the Redis lock was released before the transaction committed.',
-      'Split the monolith into Order and Inventory services, then profiled and removed redundant database reads, nearly doubling throughput (587 → 1,108 orders/s).',
+      'Split the monolith into Order and Inventory services, then profiled and removed redundant database reads, nearly doubling throughput (587 → 1,108 orders/s) and cutting p95 latency from 712 to 499 ms.',
       'Ran a Docker outage drill: a reconciler recovered all 96 pending orders and kept both databases consistent.',
     ],
     chips: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Redis (Redisson)', 'k6', 'Docker'],
