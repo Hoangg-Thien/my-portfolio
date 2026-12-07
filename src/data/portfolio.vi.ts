@@ -166,7 +166,7 @@ export const vi: Content = {
         title: 'Sinh viên cộng tác nghiên cứu',
         org: 'Trường Đại học Sài Gòn · TP. Hồ Chí Minh',
         bullets: [
-          'Phát triển công cụ web chạy cục bộ hỗ trợ gán nhãn ảnh y tế.',
+          'Xây dựng công cụ web chạy cục bộ bằng Python để kiểm tra mask phân vùng trên hơn 200 chuỗi ảnh y tế, hỗ trợ gán nhãn bằng bàn phím và xuất CSV để làm sạch dữ liệu.',
           'Tạo mask phân vùng (segmentation) trên CVAT theo hướng dẫn của giảng viên, chuẩn bị dữ liệu để huấn luyện mô hình.',
         ],
       },

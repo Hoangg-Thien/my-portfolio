@@ -270,8 +270,7 @@ export const experience = {
       title: 'Student Research Contributor',
       org: 'Sai Gon University · Ho Chi Minh City',
       bullets: [
-        // TODO: add the annotation tool's tech stack, e.g. "...medical image annotation with <stack>."
-        'Developed a local web-based tool to support medical image annotation.',
+        'Built a local Python web tool to review segmentation masks on 200+ medical image sequences, with keyboard labeling and CSV export for dataset cleaning.',
         "Created segmentation masks in CVAT under the supervising lecturer's guidance to prepare datasets for model training.",
       ],
     },
