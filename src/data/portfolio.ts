@@ -3,7 +3,7 @@
 // Search this file for "TODO" to find what is still missing.
 
 import {
-  siClaude, siCss, siDocker, siFlyway, siGit, siGithubactions, siJsonwebtokens, siJunit5, siK6, siLinux,
+  siCss, siDocker, siFlyway, siGit, siGithubactions, siJsonwebtokens, siJunit5, siK6, siLinux,
   siOpenjdk, siPostgresql, siPostman, siReact, siRedis, siRender, siSpring, siSpringboot, siSpringsecurity,
   siSupabase, siSwagger, siHtml5, type SimpleIcon,
 } from 'simple-icons'
@@ -112,9 +112,9 @@ export const projects: Project[] = [
     dates: null, // TODO
     description: 'A flash-sale backend for comparing stock-deduction strategies under heavy concurrent load.',
     bullets: [
-      'Implemented 5 stock-deduction strategies (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE) and verified zero overselling across 72 k6 trials.',
+      'Compared 5 stock-deduction strategies (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE), with zero overselling in the 4 safe ones across 72 k6 trials.',
       'Fixed a bug where the Redis lock was released before the transaction committed.',
-      'Split the monolith into Order and Inventory services, then profiled and removed redundant database reads, nearly doubling throughput (587 → 1,108 orders/s) and cutting p95 latency from 712 to 499 ms.',
+      'Split the monolith into Order and Inventory services, then cut redundant database reads and ran 2 Order instances, nearly doubling throughput (587 → 1,108 orders/s) and cutting p95 latency from 712 to 499 ms.',
       'Ran a Docker outage drill: a reconciler recovered all 96 pending orders and kept both databases consistent.',
     ],
     chips: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Redis (Redisson)', 'k6', 'Docker'],
@@ -134,6 +134,7 @@ export const projects: Project[] = [
       'Built core MRP workflows: versioned BOMs, net material shortage calculation, and multi-role approvals (Staff, Warehouse Manager, Admin).',
       'Kept inventory consistent with an append-only stock ledger, PostgreSQL triggers and constraints, and pessimistic row locking on approvals.',
       'Wrote 40 JUnit unit and integration tests.',
+      'Worked with the team in weekly iterations, reviewing progress and planning next tasks on GitHub.',
     ],
     chips: ['Java 21', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'JUnit', 'Testcontainers'],
     links: [
@@ -217,13 +218,6 @@ export const skillsSection = {
             { name: 'Swagger', logo: siSwagger },
             { name: 'Postman', logo: siPostman },
             { name: 'Linux', logo: siLinux },
-          ],
-        },
-        {
-          label: 'AI-assisted dev',
-          items: [
-            { name: 'Claude', logo: siClaude },
-            { name: 'OpenAI Codex', logo: 'smart_toy' },
           ],
         },
       ],

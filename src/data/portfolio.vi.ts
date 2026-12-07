@@ -28,9 +28,9 @@ const projectText: Record<string, Pick<Project, 'label' | 'description' | 'bulle
     label: 'Dự án cá nhân · Backend Developer',
     description: 'Backend flash sale để so sánh các chiến lược trừ tồn kho khi có nhiều request đồng thời.',
     bullets: [
-      'Cài đặt 5 chiến lược trừ tồn kho (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE) và kiểm chứng không bán vượt tồn kho qua 72 lượt chạy k6.',
+      'So sánh 5 chiến lược trừ tồn kho (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE); 4 chiến lược an toàn không bán vượt tồn kho lần nào qua 72 lượt chạy k6.',
       'Sửa lỗi Redis lock bị giải phóng trước khi transaction commit.',
-      'Tách monolith thành hai service Order và Inventory, sau đó profile và loại bỏ các truy vấn database dư thừa, tăng throughput gần gấp đôi (587 → 1.108 đơn/giây) và giảm độ trễ p95 từ 712 xuống 499 ms.',
+      'Tách monolith thành hai service Order và Inventory, sau đó loại bỏ các truy vấn database dư thừa và chạy 2 instance Order, tăng throughput gần gấp đôi (587 → 1.108 đơn/giây) và giảm độ trễ p95 từ 712 xuống 499 ms.',
       'Diễn tập sự cố Docker: bộ reconciler khôi phục đủ 96 đơn đang chờ và giữ hai database nhất quán.',
     ],
   },
@@ -42,6 +42,7 @@ const projectText: Record<string, Pick<Project, 'label' | 'description' | 'bulle
       'Xây dựng các luồng MRP chính: BOM có phiên bản, tính thiếu hụt vật tư ròng và phê duyệt nhiều vai trò (Nhân viên, Quản lý kho, Admin).',
       'Giữ tồn kho nhất quán bằng sổ kho chỉ ghi thêm (append-only), trigger và ràng buộc PostgreSQL, cùng pessimistic locking theo dòng khi phê duyệt.',
       'Viết 40 unit test và integration test với JUnit.',
+      'Làm việc nhóm theo vòng lặp hàng tuần, cùng xem lại tiến độ và lên kế hoạch công việc tiếp theo trên GitHub.',
     ],
   },
 }
@@ -58,7 +59,7 @@ const groupTitles: Record<string, string> = {
   'Data & Caching': 'Dữ liệu & Caching',
   'Testing, DevOps & Tools': 'Kiểm thử, DevOps & Công cụ',
 }
-const rowLabels: Record<string, string> = { Frontend: 'Frontend', 'AI-assisted dev': 'Lập trình cùng AI' }
+const rowLabels: Record<string, string> = { Frontend: 'Frontend' }
 const skillNames: Record<string, string> = {
   'Schema design': 'Thiết kế schema',
   'Transactions & locking': 'Transaction & locking',
