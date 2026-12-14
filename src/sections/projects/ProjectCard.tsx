@@ -24,16 +24,6 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col gap-4 flex-1">
         <p className="font-body text-body-md text-on-surface-variant text-pretty">{project.description}</p>
 
-        {project.bullets.length > 0 && (
-          <ul className="list-disc pl-5 flex flex-col gap-1.5 font-body text-body-md text-on-surface-variant marker:text-outline">
-            {project.bullets.map((b) => (
-              <li key={b} className="text-pretty">
-                {b}
-              </li>
-            ))}
-          </ul>
-        )}
-
         {project.credit && (
           <p className="font-label text-label-sm text-on-surface-variant">
             {project.credit.prefix}{' '}

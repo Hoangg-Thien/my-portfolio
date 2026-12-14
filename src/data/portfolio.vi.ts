@@ -14,36 +14,31 @@ const linkLabels: Record<string, string> = {
 }
 
 // Project text, matched by the English project title
-const projectText: Record<string, Pick<Project, 'label' | 'description' | 'bullets'>> = {
+const projectText: Record<string, Pick<Project, 'label' | 'description'>> = {
   'Sneaker E-Commerce Platform': {
     label: 'Dự án cá nhân · Full-stack Developer',
-    description: 'Cửa hàng sneaker full-stack có thanh toán trực tuyến an toàn, triển khai hoàn chỉnh từ frontend đến backend.',
-    bullets: [
-      'REST API cho sản phẩm, giỏ hàng, khuyến mãi và thanh toán, bảo mật bằng JWT, RBAC và cơ chế xoay vòng refresh token có phát hiện tái sử dụng.',
-      'Luồng thanh toán dùng transaction với optimistic locking (JPA @Version) và idempotency key để chống bán vượt tồn kho và tạo đơn trùng, kiểm chứng bằng test đa luồng.',
-      'Tích hợp VNPay Sandbox: kiểm tra chữ ký HMAC-SHA512, xử lý IPN callback idempotent và timeout thanh toán.',
-    ],
+    description:
+      'Khách hàng có thể chọn giày, áp dụng khuyến mãi và thanh toán thử qua VNPay Sandbox. Hệ thống đồng bộ đơn hàng với tồn kho để tránh bán vượt số lượng khi nhiều người cùng mua đôi cuối cùng hoặc tạo đơn trùng khi khách thử thanh toán lại.',
   },
   'Flash Sale Simulator': {
     label: 'Dự án cá nhân · Backend Developer',
-    description: 'Backend flash sale để so sánh các chiến lược trừ tồn kho khi có nhiều request đồng thời.',
-    bullets: [
-      'So sánh 5 chiến lược trừ tồn kho (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE); 4 chiến lược an toàn không bán vượt tồn kho lần nào qua 72 lượt chạy k6.',
-      'Sửa lỗi Redis lock bị giải phóng trước khi transaction commit.',
-      'Tách monolith thành hai service Order và Inventory, sau đó loại bỏ các truy vấn database dư thừa và chạy 2 instance Order, tăng throughput gần gấp đôi (587 → 1.108 đơn/giây) và giảm độ trễ p95 từ 712 xuống 499 ms.',
-      'Diễn tập sự cố Docker: bộ reconciler khôi phục đủ 96 đơn đang chờ và giữ hai database nhất quán.',
-    ],
+    description:
+      'Hệ thống mô phỏng một đợt flash sale khi nhiều người cùng đặt mua sản phẩm có số lượng giới hạn. Qua đó, người dùng có thể so sánh tốc độ xử lý đơn hàng và nguy cơ bán vượt tồn kho của từng phương án cập nhật kho.',
   },
   'Furniture MRP System': {
     label: 'Dự án học phần (nhóm 4 người) · Backend Developer',
     description:
-      'Hệ thống hoạch định nhu cầu vật tư (MRP) cho công ty nội thất văn phòng — BOM, thiếu hụt vật tư và luồng phê duyệt.',
-    bullets: [
-      'Xây dựng các luồng MRP chính: BOM có phiên bản, tính thiếu hụt vật tư ròng và phê duyệt nhiều vai trò (Nhân viên, Quản lý kho, Admin).',
-      'Giữ tồn kho nhất quán bằng sổ kho chỉ ghi thêm (append-only), trigger và ràng buộc PostgreSQL, cùng pessimistic locking theo dòng khi phê duyệt.',
-      'Viết 40 unit test và integration test với JUnit.',
-      'Làm việc nhóm theo vòng lặp hàng tuần, cùng xem lại tiến độ và lên kế hoạch công việc tiếp theo trên GitHub.',
-    ],
+      'Hệ thống giúp công ty nội thất văn phòng tính nhu cầu vật tư cho sản xuất. Dựa trên định mức vật tư và số lượng tồn kho, nhân viên có thể xác định phần còn thiếu để quản lý kho xem xét và phê duyệt yêu cầu.',
+  },
+  'What Shall We Look at Tonight?': {
+    label: 'Dự án cá nhân · Frontend Developer',
+    description:
+      'Người dùng có thể đối chiếu dự báo tại địa điểm quan sát trong bảy đêm với lịch sự kiện thiên văn để chọn thời điểm ngắm sao. Ứng dụng tính đến thời tiết và ánh trăng, đồng thời vẫn thực hiện các phép tính thiên văn khi ngoại tuyến.',
+  },
+  'Hôm Nay — Personal Task Planner': {
+    label: 'Dự án cá nhân · Full-stack Developer',
+    description:
+      'Hôm Nay giúp người dùng lên kế hoạch tuần và theo dõi công việc từng ngày. Mỗi sáng, ứng dụng tổng hợp lịch và các hạn chót sắp tới. Với từng công việc đã lên lịch, người dùng có thể chọn thời điểm nhận thông báo trước giờ bắt đầu.',
   },
 }
 

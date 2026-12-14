@@ -8,7 +8,7 @@ import {
   siSupabase, siSwagger, siHtml5, type SimpleIcon,
 } from 'simple-icons'
 
-export type ProjectCategory = 'backend' | 'fullstack'
+export type ProjectCategory = 'backend' | 'fullstack' | 'frontend'
 
 export interface LinkItem {
   label: string
@@ -23,7 +23,6 @@ export interface Project {
   dates: string | null
   inProgress?: boolean
   description: string
-  bullets: string[]
   credit?: { prefix: string; title: string; href: string | null }
   chips: string[]
   links: LinkItem[]
@@ -82,6 +81,7 @@ export const projectsSection = {
   filters: [
     { id: 'backend', label: 'Backend' },
     { id: 'fullstack', label: 'Full-stack' },
+    { id: 'frontend', label: 'Frontend' },
   ] as { id: ProjectCategory; label: string }[],
 }
 
@@ -91,13 +91,8 @@ export const projects: Project[] = [
     category: 'fullstack',
     label: 'Individual Project · Full-stack Developer',
     dates: null, // TODO: e.g. '03/2026 – 06/2026'
-    description: 'A full-stack sneaker store with secure checkout and online payment, deployed end to end.',
-    bullets: [
-      'REST APIs for products, cart, promotions and checkout, secured with JWT, RBAC, and refresh-token rotation with reuse detection.',
-      'Transactional checkout with JPA @Version optimistic locking and idempotency keys to prevent overselling and duplicate orders, verified with multi-threaded tests.',
-      'VNPay Sandbox payments with HMAC-SHA512 signature checks, idempotent IPN callbacks, and payment timeouts.',
-      // TODO: if pgvector semantic search is finished, add a bullet here. If not, leave it out.
-    ],
+    description:
+      'Shoppers can browse sneakers, apply promotions and place orders through a checkout connected to the VNPay sandbox. The store keeps orders and inventory in sync when several customers select the last pair or a shopper retries a payment.',
     chips: ['Java 21', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'Flyway', 'React', 'Docker'],
     links: [
       { label: 'Source code', icon: 'code', href: 'https://github.com/Hoangg-Thien/ecommerce-platform' },
@@ -110,13 +105,8 @@ export const projects: Project[] = [
     category: 'backend',
     label: 'Individual Project · Backend Developer',
     dates: null, // TODO
-    description: 'A flash-sale backend for comparing stock-deduction strategies under heavy concurrent load.',
-    bullets: [
-      'Compared 5 stock-deduction strategies (no lock, optimistic, pessimistic, Redis lock, atomic UPDATE), with zero overselling in the 4 safe ones across 72 k6 trials.',
-      'Fixed a bug where the Redis lock was released before the transaction committed.',
-      'Split the monolith into Order and Inventory services, then cut redundant database reads and ran 2 Order instances, nearly doubling throughput (587 → 1,108 orders/s) and cutting p95 latency from 712 to 499 ms.',
-      'Ran a Docker outage drill: a reconciler recovered all 96 pending orders and kept both databases consistent.',
-    ],
+    description:
+      'This simulator models a flash sale in which many shoppers compete for limited stock. It compares how different inventory strategies affect order processing times under heavy demand and shows when simultaneous purchases can lead to overselling.',
     chips: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Redis (Redisson)', 'k6', 'Docker'],
     links: [
       { label: 'Source code', icon: 'code', href: 'https://github.com/Hoangg-Thien/flash-sale-simulator-system' },
@@ -129,17 +119,37 @@ export const projects: Project[] = [
     label: 'Academic Project (Team of 4) · Backend Developer',
     dates: null, // TODO
     description:
-      'Material Requirements Planning for an office-interior company — BOMs, material shortages, and approval flows.',
-    bullets: [
-      'Built core MRP workflows: versioned BOMs, net material shortage calculation, and multi-role approvals (Staff, Warehouse Manager, Admin).',
-      'Kept inventory consistent with an append-only stock ledger, PostgreSQL triggers and constraints, and pessimistic row locking on approvals.',
-      'Wrote 40 JUnit unit and integration tests.',
-      'Worked with the team in weekly iterations, reviewing progress and planning next tasks on GitHub.',
-    ],
+      'This planning system helps an office furniture company determine which materials it needs for production. It compares bills of materials with available stock so staff can identify shortages and warehouse managers can review requests against current inventory.',
     chips: ['Java 21', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'JUnit', 'Testcontainers'],
     links: [
       { label: 'Source code', icon: 'code', href: 'https://github.com/Hoangg-Thien/mrp-system' },
       { label: 'API docs', icon: 'description', href: null }, // Swagger link if hosted, else keep null
+    ],
+  },
+  {
+    title: 'What Shall We Look at Tonight?',
+    category: 'frontend',
+    label: 'Individual Project · Frontend Developer',
+    dates: null,
+    description:
+      'Stargazers can compare seven nights of local forecasts with upcoming celestial events to decide when to head outside. The planner estimates viewing windows from weather and moonlight, and its astronomical calculations run in the browser even when offline.',
+    chips: ['React', 'TypeScript', 'Tailwind CSS', 'Astronomy Engine', 'Open-Meteo', 'PWA'],
+    links: [
+      { label: 'Source code', icon: 'code', href: 'https://github.com/Hoangg-Thien/what-shall-we-look-at-today' },
+      { label: 'Live demo', icon: 'open_in_new', href: 'https://hoangg-thien.github.io/what-shall-we-look-at-today/' },
+    ],
+  },
+  {
+    title: 'Hôm Nay — Personal Task Planner',
+    category: 'fullstack',
+    label: 'Individual Project · Full-stack Developer',
+    dates: null,
+    description:
+      'Hôm Nay helps users plan their week and see which tasks need attention each day. A morning summary highlights upcoming deadlines, and users can choose how far in advance to receive a push notification for each scheduled task.',
+    chips: ['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker', 'Northflank', 'PWA'],
+    links: [
+      { label: 'Source code', icon: 'code', href: 'https://github.com/Hoangg-Thien/to-do-app/tree/feat/app-v1' },
+      { label: 'Live demo', icon: 'open_in_new', href: 'https://p01--app--xb6xnbv6549n.code.run/' },
     ],
   },
 ]
