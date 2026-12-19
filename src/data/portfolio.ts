@@ -96,8 +96,7 @@ export const projects: Project[] = [
     chips: ['Java 21', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'Flyway', 'React', 'Docker'],
     links: [
       { label: 'Source code', icon: 'code', href: 'https://github.com/Hoangg-Thien/ecommerce-platform' },
-      { label: 'Live demo', icon: 'open_in_new', href: 'https://ecommerce-web-z14y.onrender.com' },
-      { label: 'Backend API', icon: 'open_in_new', href: 'https://ecommerce-api-7c0n.onrender.com' },
+      { label: 'Live demo', icon: 'open_in_new', href: 'https://xoai-sneaker.vercel.app' },
     ],
   },
   {
